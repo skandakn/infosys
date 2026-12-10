@@ -54,26 +54,23 @@ export function RobotMascot({ compact = false, size = 340 }) {
         <ellipse cx="160" cy="36" rx="92" ry="12" fill="#13F0FA" opacity="0.92" filter="url(#cyanBlur)" />
       )}
 
-      {/* Side ear cups and antennae (revealed prominently in compact state) */}
-      <g
-        style={{
-          opacity: compact ? 1 : 0.45,
-          transition: 'opacity 0.35s ease',
-        }}
-      >
-        {/* Left ear cup + antenna */}
-        <rect x="26" y="102" width="20" height="44" rx="10" fill="#5CAED8" />
-        <path
-          d="M34 106 C30 78, 22 48, 26 30 C30 22, 42 26, 44 46 C46 66, 44 92, 44 106 Z"
-          fill="url(#headWhite)"
-        />
-        {/* Right ear cup + antenna */}
-        <rect x="274" y="102" width="20" height="44" rx="10" fill="#5CAED8" />
-        <path
-          d="M286 106 C290 78, 298 48, 294 30 C290 22, 278 26, 276 46 C274 66, 276 92, 276 106 Z"
-          fill="url(#headWhite)"
-        />
-      </g>
+      {/* Side ear cups and antennae (revealed in compact state) */}
+      {compact && (
+        <g>
+          {/* Left ear cup + antenna */}
+          <rect x="26" y="102" width="20" height="44" rx="10" fill="#5CAED8" />
+          <path
+            d="M34 106 C30 78, 22 48, 26 30 C30 22, 42 26, 44 46 C46 66, 44 92, 44 106 Z"
+            fill="url(#headWhite)"
+          />
+          {/* Right ear cup + antenna */}
+          <rect x="274" y="102" width="20" height="44" rx="10" fill="#5CAED8" />
+          <path
+            d="M286 106 C290 78, 298 48, 294 30 C290 22, 278 26, 276 46 C274 66, 276 92, 276 106 Z"
+            fill="url(#headWhite)"
+          />
+        </g>
+      )}
 
       {/* Neck shadow */}
       <rect x="128" y="198" width="64" height="36" rx="12" fill="#CDD3DF" />
@@ -105,8 +102,12 @@ export function RobotMascot({ compact = false, size = 340 }) {
       />
 
       {/* Side arms */}
-      <path d="M52 290 C36 306, 36 346, 54 368" stroke="#D3D8E3" strokeWidth="14" strokeLinecap="round" opacity="0.65" />
-      <path d="M268 290 C284 306, 284 346, 266 368" stroke="#D3D8E3" strokeWidth="14" strokeLinecap="round" opacity="0.65" />
+      {compact && (
+        <>
+          <path d="M52 290 C36 306, 36 346, 54 368" stroke="#D3D8E3" strokeWidth="14" strokeLinecap="round" opacity="0.65" />
+          <path d="M268 290 C284 306, 284 346, 266 368" stroke="#D3D8E3" strokeWidth="14" strokeLinecap="round" opacity="0.65" />
+        </>
+      )}
 
       {/* Blue Chest Armor Bib */}
       <path

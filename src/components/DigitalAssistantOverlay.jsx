@@ -145,16 +145,16 @@ export function DigitalAssistantOverlay({ mode = 'intro', onDismiss }) {
             marginTop: isCompact ? -20 : -10,
           }}
         >
-          <div
-            className={isCompact ? 'robot-float' : ''}
-            style={{
-              transform: isCompact ? 'translateX(14%) scale(1)' : 'scale(1.18)',
-              transition: 'transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}
-          >
+            <div
+              className={isCompact ? 'robot-float' : ''}
+              style={{
+                transform: isCompact ? 'translateX(14%) scale(1)' : 'scale(1.32)',
+                transition: 'transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
             <RobotMascot compact={isCompact} size={isCompact ? 148 : 340} />
           </div>
 
