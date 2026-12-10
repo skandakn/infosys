@@ -40,9 +40,7 @@ export default function App() {
   const [slideTransition, setSlideTransition] = useState(false);
 
   // Website flow stages: 'skeleton' | 'shell' | 'assistant' | 'course'
-  const [stage, setStage] = useState(() =>
-    window.location.pathname === '/' ? 'skeleton' : 'course'
-  );
+  const [stage, setStage] = useState('course');
   const [assistantInteractive, setAssistantInteractive] = useState(false);
   const [showCertModal, setShowCertModal] = useState(false);
   const [downloadBanner, setDownloadBanner] = useState(null); // null | 'downloading' | 'done'
@@ -69,12 +67,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    if (route === '/') {
-      startWebsiteSequence(false);
-    }
     return clearTimers;
-    // Run on initial mount when starting at '/'
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {

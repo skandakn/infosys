@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 
-export function CertificateViewer({ certData, onBack, onDownload, onCustomize, isModal = false }) {
+export function CertificateViewer({ certData, onBack, onDownload, isModal = false }) {
   const [zoom, setZoom] = useState(1);
   const pdfUrl = '/certificate.pdf';
+  const previewUrl = '/certificate-preview.png';
 
   if (isModal) {
     return (
@@ -164,11 +165,11 @@ export function CertificateViewer({ certData, onBack, onDownload, onCustomize, i
             </div>
           </div>
 
-          {/* PDF Canvas Area */}
+          {/* Crisp Certificate Page Canvas */}
           <div
             style={{
               backgroundColor: '#f3f4f6',
-              padding: '18px 10px',
+              padding: '28px 10px',
               overflow: 'auto',
               maxHeight: '72dvh',
               borderBottomLeftRadius: 10,
@@ -179,44 +180,20 @@ export function CertificateViewer({ certData, onBack, onDownload, onCustomize, i
               style={{
                 width: `${Math.round(zoom * 100)}%`,
                 minWidth: '100%',
-                aspectRatio: '842 / 595',
+                margin: '0 auto',
                 backgroundColor: '#ffffff',
                 boxShadow: '0 2px 10px rgba(0, 0, 0, 0.12)',
-                overflow: 'hidden',
               }}
             >
-              <iframe
-                src={`${pdfUrl}#toolbar=0&navpanes=0&view=FitH`}
-                title="Infosys Springboard Certificate"
+              <img
+                src={previewUrl}
+                alt={`${certData.course} Completion Certificate`}
                 style={{
                   width: '100%',
-                  height: '100%',
-                  border: 'none',
+                  height: 'auto',
                   display: 'block',
                 }}
               />
-            </div>
-
-            <div
-              style={{
-                marginTop: 10,
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                fontSize: 12.5,
-                color: '#4b5563',
-                padding: '0 4px',
-              }}
-            >
-              <span>{certData.course}</span>
-              <a
-                href={pdfUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ color: '#007cc3', fontWeight: 600, textDecoration: 'none' }}
-              >
-                Open Full PDF
-              </a>
             </div>
           </div>
         </div>
@@ -273,11 +250,19 @@ export function CertificateViewer({ certData, onBack, onDownload, onCustomize, i
           Download
         </button>
       </header>
-      <iframe
-        src={`${pdfUrl}#view=FitH`}
-        title="Infosys Springboard Certificate"
-        style={{ flex: 1, width: '100%', minHeight: 'calc(100dvh - 54px)', border: 'none' }}
-      />
+      <div style={{ padding: 16 }}>
+        <img
+          src={previewUrl}
+          alt={`${certData.course} Completion Certificate`}
+          style={{
+            width: '100%',
+            height: 'auto',
+            display: 'block',
+            backgroundColor: '#ffffff',
+            boxShadow: '0 2px 10px rgba(0, 0, 0, 0.12)',
+          }}
+        />
+      </div>
     </div>
   );
 }
