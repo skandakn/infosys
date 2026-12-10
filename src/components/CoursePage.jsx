@@ -289,9 +289,9 @@ export function CoursePage({
       {/* Dark Charcoal Course Hero Banner */}
       <section
         style={{
-          backgroundColor: '#1f2329',
+          background: 'radial-gradient(circle at 60% 35%, #2d333d 0%, #1d2128 65%, #181b20 100%)',
           color: '#ffffff',
-          padding: '18px 16px 22px',
+          padding: '36px 18px 24px',
           position: 'relative',
         }}
       >
@@ -387,9 +387,9 @@ export function CoursePage({
         >
           {expandedDesc ? (
             <>
-              Master essential version control concepts, repository management, branching, merging,
-              and collaborative workflows using Git. You will practice hands-on exercises to track
-              history, resolve conflicts, and manage projects with confidence.{' '}
+              This 14-video lab course is the second in a 3-course series on learning how to use Git and
+              GitHub. In this hands-on course on Git, participants will solidify their understanding of
+              repositories, commits, branching, merging, and collaborative workflows.{' '}
               <button
                 onClick={() => setExpandedDesc(false)}
                 style={{
@@ -406,8 +406,8 @@ export function CoursePage({
             </>
           ) : (
             <>
-              This hands-on course guides you through essential version control workflows using Git
-              and collaborative repositories. Participants will solidify their u...{' '}
+              This 14-video lab course is the second in a 3-course series on learning how to use Git and
+              GitHub. In this hands-on course on Git, participants will solidify their u...{' '}
               <button
                 onClick={() => setExpandedDesc(true)}
                 style={{
