@@ -1,0 +1,9 @@
+backend/data/uploads/
+backend/data/previews/
+backend/__pycache__/
+backend/**/__pycache__/
+backend/.venv/
+frontend/node_modules/
+frontend/dist/
+*.pyc
+.DS_Store
