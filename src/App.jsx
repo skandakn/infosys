@@ -44,6 +44,7 @@ export default function App() {
     window.location.pathname === '/' ? 'skeleton' : 'course'
   );
   const [assistantInteractive, setAssistantInteractive] = useState(false);
+  const [showCertModal, setShowCertModal] = useState(false);
   const [downloadBanner, setDownloadBanner] = useState(null); // null | 'downloading' | 'done'
   const timersRef = useRef([]);
 
@@ -191,7 +192,7 @@ export default function App() {
           <button
             onClick={() => {
               setDownloadBanner(null);
-              navigate('/certificate');
+              setShowCertModal(true);
             }}
             style={{
               background: 'none',
@@ -235,7 +236,7 @@ export default function App() {
           <button
             onClick={() => {
               setDownloadBanner(null);
-              navigate('/certificate');
+              setShowCertModal(true);
             }}
             style={{
               background: 'none',
@@ -269,7 +270,7 @@ export default function App() {
         <VerifyPage
           certData={certData}
           onOpenCourse={() => navigate('/')}
-          onViewCertificate={() => navigate('/certificate')}
+          onViewCertificate={() => setShowCertModal(true)}
         />
       )}
 
@@ -296,7 +297,7 @@ export default function App() {
               <CoursePage
                 certData={certData}
                 onBack={() => navigate('/email')}
-                onViewCertificate={() => navigate('/certificate')}
+                onViewCertificate={() => setShowCertModal(true)}
                 onDownloadCertificate={handleDownloadCertificate}
                 onOpenAssistant={() => setAssistantInteractive(true)}
                 onReplayIntro={() => startWebsiteSequence(false)}
@@ -317,6 +318,18 @@ export default function App() {
             </>
           )}
         </>
+      )}
+      {showCertModal && (
+        <CertificateViewer
+          isModal
+          certData={certData}
+          onBack={() => setShowCertModal(false)}
+          onDownload={handleDownloadCertificate}
+          onCustomize={() => {
+            setShowCertModal(false);
+            navigate('/customize');
+          }}
+        />
       )}
     </div>
   );

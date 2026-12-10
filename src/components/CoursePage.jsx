@@ -11,20 +11,13 @@ export function CoursePage({
   onOpenCustomize,
 }) {
   const [expandedDesc, setExpandedDesc] = useState(false);
-  const [showCurators, setShowCurators] = useState(false);
   const [showProgressTip, setShowProgressTip] = useState(false);
   const [showMenu, setShowMenu] = useState(false);
   const [showSearch, setShowSearch] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
   const [showSyllabus, setShowSyllabus] = useState(false);
-  const [ripplingBtn, setRipplingBtn] = useState(null);
+  const [activeTab, setActiveTab] = useState('home');
   const [searchQuery, setSearchQuery] = useState('');
-
-  const triggerRipple = (key, cb) => {
-    setRipplingBtn(key);
-    setTimeout(() => setRipplingBtn(null), 450);
-    setTimeout(() => cb(), 120);
-  };
 
   const modules = [
     { title: '1. Introduction to Version Control Systems', duration: '42m', done: true },
@@ -34,63 +27,42 @@ export function CoursePage({
     { title: '5. Hands-On Assessment & Capstone Lab', duration: '46m', done: true },
   ];
 
+  const initialLetter = (certData.recipient || 'S').trim().charAt(0).toUpperCase() || 'S';
+
   return (
     <div
       style={{
         minHeight: '100dvh',
-        backgroundColor: '#000028',
+        backgroundColor: '#f3f4f6',
         display: 'flex',
         flexDirection: 'column',
         position: 'relative',
+        paddingBottom: 74,
       }}
     >
-      {/* Fraud Alert Banner */}
-      <div
-        style={{
-          backgroundColor: '#61edc8',
-          color: '#000028',
-          padding: '10px 12px 11px',
-        }}
-      >
-        <div
-          style={{
-            fontSize: 19,
-            fontWeight: 700,
-            lineHeight: 1.2,
-            marginBottom: 4,
-          }}
-        >
-          Fraud Alert
-        </div>
-        <div
-          style={{
-            fontSize: 13.5,
-            fontWeight: 400,
-            lineHeight: 1.32,
-          }}
-        >
-          Infosys Springboard never charges any fee for its programs, courses, initiatives, internships. Beware
-          of fraudulent claims.
-        </div>
-      </div>
-
-      {/* Top Navigation Bar */}
+      {/* White Top Navigation Bar */}
       <header
         style={{
-          height: 54,
-          backgroundColor: '#000028',
+          height: 56,
+          backgroundColor: '#ffffff',
+          borderBottom: '1px solid #e5e7eb',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
           padding: '0 14px',
-          position: 'relative',
-          zIndex: 20,
+          position: 'sticky',
+          top: 0,
+          zIndex: 25,
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
           <button
-            onClick={onBack}
-            aria-label="Back"
+            onClick={() => {
+              setShowMenu((m) => !m);
+              setShowSearch(false);
+              setShowNotifications(false);
+            }}
+            aria-label="Menu"
             style={{
               background: 'none',
               border: 'none',
@@ -100,69 +72,68 @@ export function CoursePage({
               alignItems: 'center',
               justifyContent: 'center',
               cursor: 'pointer',
+              color: '#374151',
             }}
           >
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
               <path
-                d="M19 12H5M5 12L12 19M5 12L12 5"
-                stroke="#61edc8"
-                strokeWidth="2.2"
+                d="M4 6h16M4 12h16M4 18h16"
+                stroke="currentColor"
+                strokeWidth="2"
                 strokeLinecap="round"
-                strokeLinejoin="round"
               />
             </svg>
           </button>
           <BrandMark variant="nav" />
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
           <button
             onClick={() => {
-              setShowNotifications(false);
               setShowSearch((s) => !s);
+              setShowNotifications(false);
+              setShowMenu(false);
             }}
-            aria-label="Search courses"
+            aria-label="Search"
             style={{
               background: 'none',
               border: 'none',
               padding: 4,
-              display: 'inline-flex',
               cursor: 'pointer',
+              color: '#374151',
+              display: 'inline-flex',
+              alignItems: 'center',
             }}
           >
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-              <circle cx="11" cy="11" r="7" stroke="#61edc8" strokeWidth="2.1" />
-              <path d="M20 20L16.5 16.5" stroke="#61edc8" strokeWidth="2.1" strokeLinecap="round" />
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
+              <circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="1.9" />
+              <path d="M20 20l-3.5-3.5" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
             </svg>
           </button>
 
           <button
             onClick={() => {
-              setShowSearch(false);
               setShowNotifications((n) => !n);
+              setShowSearch(false);
+              setShowMenu(false);
             }}
             aria-label="Notifications"
             style={{
-              position: 'relative',
               background: 'none',
               border: 'none',
               padding: 4,
-              display: 'inline-flex',
               cursor: 'pointer',
+              color: '#374151',
+              position: 'relative',
+              display: 'inline-flex',
+              alignItems: 'center',
             }}
           >
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
               <path
-                d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"
-                stroke="#61edc8"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <path
-                d="M13.73 21a2 2 0 0 1-3.46 0"
-                stroke="#61edc8"
-                strokeWidth="2"
+                d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9zM13.73 21a2 2 0 01-3.46 0"
+                stroke="currentColor"
+                strokeWidth="1.9"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
@@ -170,23 +141,37 @@ export function CoursePage({
             <span
               style={{
                 position: 'absolute',
-                top: -2,
-                right: -3,
-                minWidth: 18,
-                height: 18,
-                borderRadius: 9,
-                backgroundColor: '#a930bd',
-                color: '#ffffff',
-                fontSize: 10.5,
-                fontWeight: 700,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                padding: '0 4px',
+                top: 3,
+                right: 3,
+                width: 8,
+                height: 8,
+                borderRadius: '50%',
+                backgroundColor: '#ef4444',
+                border: '1.5px solid #ffffff',
               }}
-            >
-              4
-            </span>
+            />
+          </button>
+
+          <button
+            onClick={onOpenCustomize}
+            aria-label="User Profile"
+            title="Customize Certificate Details"
+            style={{
+              width: 32,
+              height: 32,
+              borderRadius: '50%',
+              backgroundColor: '#7c3aed',
+              color: '#ffffff',
+              border: 'none',
+              fontSize: 14,
+              fontWeight: 600,
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              cursor: 'pointer',
+            }}
+          >
+            {initialLetter}
           </button>
         </div>
 
@@ -198,9 +183,10 @@ export function CoursePage({
               top: '100%',
               left: 0,
               right: 0,
-              backgroundColor: '#090b38',
+              backgroundColor: '#ffffff',
               padding: '10px 14px',
-              borderBottom: '1px solid #262a68',
+              borderBottom: '1px solid #e5e7eb',
+              boxShadow: '0 8px 20px rgba(0,0,0,0.08)',
               zIndex: 30,
             }}
           >
@@ -214,23 +200,16 @@ export function CoursePage({
                 width: '100%',
                 padding: '9px 12px',
                 borderRadius: 6,
-                border: '1px solid #61edc8',
-                backgroundColor: '#000028',
-                color: '#ffffff',
+                border: '1px solid #007cc3',
+                backgroundColor: '#f9fafb',
+                color: '#111827',
                 fontSize: 13.5,
                 outline: 'none',
               }}
             />
             {searchQuery.trim() && (
-              <div
-                style={{
-                  marginTop: 8,
-                  fontSize: 12.5,
-                  color: '#c9d4ef',
-                  padding: '4px 2px',
-                }}
-              >
-                Showing result: <strong style={{ color: '#61edc8' }}>{certData.course}</strong> (Completed)
+              <div style={{ marginTop: 8, fontSize: 12.5, color: '#4b5563', padding: '2px 2px' }}>
+                Showing result: <strong style={{ color: '#007cc3' }}>{certData.course}</strong> (Completed)
               </div>
             )}
           </div>
@@ -245,9 +224,9 @@ export function CoursePage({
               right: 10,
               width: 300,
               backgroundColor: '#ffffff',
-              borderRadius: 8,
-              boxShadow: '0 10px 30px rgba(0, 0, 30, 0.35)',
-              border: '1px solid #d7dce8',
+              borderRadius: 10,
+              boxShadow: '0 10px 30px rgba(0, 0, 0, 0.18)',
+              border: '1px solid #e5e7eb',
               zIndex: 30,
               overflow: 'hidden',
             }}
@@ -255,7 +234,7 @@ export function CoursePage({
             <div
               style={{
                 padding: '10px 14px',
-                backgroundColor: '#000028',
+                backgroundColor: '#1f2329',
                 color: '#ffffff',
                 fontSize: 13.5,
                 fontWeight: 600,
@@ -264,13 +243,13 @@ export function CoursePage({
                 alignItems: 'center',
               }}
             >
-              <span>Notifications (4)</span>
+              <span>Notifications</span>
               <button
                 onClick={() => setShowNotifications(false)}
                 style={{
                   background: 'none',
                   border: 'none',
-                  color: '#61edc8',
+                  color: '#93c5fd',
                   cursor: 'pointer',
                   fontSize: 12,
                 }}
@@ -288,7 +267,6 @@ export function CoursePage({
                 },
               },
               { title: 'Course progress synced (100%)', sub: 'Status updated to Completed' },
-              { title: 'New Git & DevOps pathway unlocked', sub: 'Explore recommended courses' },
               { title: 'Welcome to Infosys Springboard', sub: 'Digital Assistant is ready to help' },
             ].map((item, idx) => (
               <div
@@ -296,654 +274,496 @@ export function CoursePage({
                 onClick={item.action}
                 style={{
                   padding: '10px 14px',
-                  borderBottom: idx < 3 ? '1px solid #eef0f5' : 'none',
+                  borderBottom: idx < 2 ? '1px solid #f3f4f6' : 'none',
                   cursor: item.action ? 'pointer' : 'default',
                 }}
               >
-                <div style={{ fontSize: 12.5, fontWeight: 600, color: '#000028' }}>{item.title}</div>
-                <div style={{ fontSize: 11.5, color: '#5a607a', marginTop: 2 }}>{item.sub}</div>
+                <div style={{ fontSize: 12.5, fontWeight: 600, color: '#111827' }}>{item.title}</div>
+                <div style={{ fontSize: 11.5, color: '#6b7280', marginTop: 2 }}>{item.sub}</div>
               </div>
             ))}
           </div>
         )}
       </header>
 
-      {/* Main Content Container with characteristic #000028 side gutter */}
-      <main
+      {/* Dark Charcoal Course Hero Banner */}
+      <section
         style={{
-          flex: 1,
-          margin: '4px 7px 0',
-          backgroundColor: '#f3f3ee',
-          display: 'flex',
-          flexDirection: 'column',
+          backgroundColor: '#1f2329',
+          color: '#ffffff',
+          padding: '18px 16px 22px',
+          position: 'relative',
         }}
       >
-        {/* Top White Bordered Card Wrapper for Hero + Start + Progress */}
-        <div
+        <button
+          onClick={() => setShowMenu((m) => !m)}
+          aria-label="Course options"
           style={{
-            backgroundColor: '#ffffff',
-            borderTop: '2.5px solid #ffffff',
-            borderLeft: '2.5px solid #ffffff',
-            borderRight: '2.5px solid #ffffff',
+            position: 'absolute',
+            top: 14,
+            right: 12,
+            background: 'none',
+            border: 'none',
+            color: '#d1d5db',
+            padding: 6,
+            cursor: 'pointer',
           }}
         >
-          {/* Course Hero Card */}
-          <section
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="5" r="1.8" />
+            <circle cx="12" cy="12" r="1.8" />
+            <circle cx="12" cy="19" r="1.8" />
+          </svg>
+        </button>
+
+        {showMenu && (
+          <div
             style={{
-              position: 'relative',
-              minHeight: 226,
+              position: 'absolute',
+              top: 46,
+              right: 12,
+              width: 210,
+              backgroundColor: '#ffffff',
+              borderRadius: 8,
+              boxShadow: '0 10px 26px rgba(0,0,0,0.22)',
+              border: '1px solid #e5e7eb',
+              zIndex: 30,
               overflow: 'hidden',
-              backgroundColor: '#a8a8aa',
             }}
           >
-            {/* Custom SVG Git Logo Graphic Background */}
-            <svg
-              viewBox="0 0 400 230"
-              preserveAspectRatio="xMidYMid slice"
-              style={{
-                position: 'absolute',
-                inset: 0,
-                width: '100%',
-                height: '100%',
-                pointerEvents: 'none',
-              }}
-            >
-              <rect width="400" height="230" fill="#b4b4b6" />
-              <polygon points="0,0 186,0 0,210" fill="#aa3e2d" />
-
-              {/* Stylized Git Diamond Branch Mark */}
-              <g transform="translate(178, 152) rotate(45)">
-                <rect x="-34" y="-34" width="68" height="68" rx="8" fill="#8b281a" />
-                <line x1="-18" y1="-16" x2="18" y2="-16" stroke="#b4b4b6" strokeWidth="7" strokeLinecap="round" />
-                <line x1="0" y1="-16" x2="0" y2="18" stroke="#b4b4b6" strokeWidth="7" strokeLinecap="round" />
-                <circle cx="-18" cy="-16" r="7" fill="#b4b4b6" />
-                <circle cx="0" cy="18" r="7" fill="#b4b4b6" />
-                <circle cx="18" cy="-16" r="7" fill="#b4b4b6" />
-              </g>
-
-              {/* Bold lowercase 'git' serif wordmark */}
-              <text
-                x="228"
-                y="198"
-                fill="#0a0a0c"
-                fontFamily="Georgia, 'Playfair Display', serif"
-                fontWeight="800"
-                fontSize="94"
-                letterSpacing="-3"
-              >
-                git
-              </text>
-            </svg>
-
-            {/* Dark Overlay Gradient */}
-            <div
-              style={{
-                position: 'absolute',
-                inset: 0,
-                background:
-                  'linear-gradient(180deg, rgba(20, 20, 24, 0.44) 0%, rgba(16, 16, 20, 0.56) 60%, rgba(10, 10, 14, 0.72) 100%)',
-              }}
-            />
-
-            {/* Hero Text Overlay */}
-            <div
-              style={{
-                position: 'relative',
-                zIndex: 2,
-                padding: '26px 18px 14px',
-                color: '#ffffff',
-              }}
-            >
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'flex-start',
-                  justifyContent: 'space-between',
-                  gap: 10,
-                }}
-              >
-                <h1
-                  style={{
-                    fontSize: 19.5,
-                    fontWeight: 700,
-                    lineHeight: 1.25,
-                    letterSpacing: '-0.2px',
-                    margin: 0,
-                  }}
-                >
-                  {certData.course}
-                </h1>
-                <div style={{ position: 'relative' }}>
-                  <button
-                    onClick={() => setShowMenu((m) => !m)}
-                    aria-label="Course options"
-                    style={{
-                      background: 'none',
-                      border: 'none',
-                      color: '#ffffff',
-                      padding: '2px 4px',
-                      cursor: 'pointer',
-                      display: 'inline-flex',
-                    }}
-                  >
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="#ffffff">
-                      <circle cx="12" cy="5" r="2" />
-                      <circle cx="12" cy="12" r="2" />
-                      <circle cx="12" cy="19" r="2" />
-                    </svg>
-                  </button>
-
-                  {showMenu && (
-                    <div
-                      style={{
-                        position: 'absolute',
-                        right: 0,
-                        top: 28,
-                        width: 205,
-                        backgroundColor: '#ffffff',
-                        color: '#000028',
-                        borderRadius: 6,
-                        boxShadow: '0 8px 24px rgba(0,0,0,0.3)',
-                        overflow: 'hidden',
-                        zIndex: 40,
-                      }}
-                    >
-                      {[
-                        { label: 'View Certificate', fn: onViewCertificate },
-                        { label: 'Download Certificate PDF', fn: onDownloadCertificate },
-                        { label: 'Open Digital Assistant', fn: onOpenAssistant },
-                        { label: 'Replay Intro Sequence', fn: onReplayIntro },
-                        { label: 'Customize Assignment Info', fn: onOpenCustomize },
-                      ].map((opt, idx) => (
-                        <button
-                          key={idx}
-                          onClick={() => {
-                            setShowMenu(false);
-                            opt.fn();
-                          }}
-                          style={{
-                            width: '100%',
-                            textAlign: 'left',
-                            padding: '10px 14px',
-                            background: '#ffffff',
-                            border: 'none',
-                            borderBottom: idx < 4 ? '1px solid #eef0f4' : 'none',
-                            fontSize: 13,
-                            color: '#000028',
-                            cursor: 'pointer',
-                          }}
-                        >
-                          {opt.label}
-                        </button>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              <p
-                style={{
-                  marginTop: 18,
-                  fontSize: 15,
-                  lineHeight: 1.44,
-                  fontWeight: 400,
-                  color: 'rgba(255, 255, 255, 0.95)',
-                }}
-              >
-                {expandedDesc
-                  ? 'Git version control gives developers the capability to manage, version, release, and share a code base, free from the nightmare of breaking code. With an enhanced focus on distributed workflows, you will master repository initialization, branching strategies, conflict resolution, rebasing, and collaborative pull requests.'
-                  : 'Git version control gives developers the capability to manage, version, release, and share a code base, free from the nightmare of breaking code. With an enhanced...'}
-              </p>
-
+            {[
+              { label: 'View Certificate', fn: onViewCertificate },
+              { label: 'Download Certificate PDF', fn: onDownloadCertificate },
+              { label: 'Course Syllabus (5 Modules)', fn: () => setShowSyllabus((s) => !s) },
+              { label: 'Customize Details', fn: onOpenCustomize },
+              { label: 'Replay Intro Flow', fn: onReplayIntro },
+              { label: 'Back to Email', fn: onBack },
+            ].map((item, idx) => (
               <button
-                onClick={() => setExpandedDesc((e) => !e)}
+                key={idx}
+                onClick={() => {
+                  setShowMenu(false);
+                  item.fn();
+                }}
                 style={{
-                  marginTop: 12,
+                  width: '100%',
+                  padding: '10px 14px',
+                  textAlign: 'left',
+                  backgroundColor: '#ffffff',
+                  border: 'none',
+                  borderBottom: idx < 5 ? '1px solid #f3f4f6' : 'none',
+                  fontSize: 13.5,
+                  color: '#111827',
+                  cursor: 'pointer',
+                }}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+        )}
+
+        <h1
+          style={{
+            fontSize: 21,
+            fontWeight: 700,
+            lineHeight: 1.28,
+            color: '#ffffff',
+            paddingRight: 30,
+            margin: 0,
+          }}
+        >
+          {certData.course}
+        </h1>
+
+        <p
+          style={{
+            marginTop: 10,
+            fontSize: 13.5,
+            lineHeight: 1.48,
+            color: '#d1d5db',
+            marginBottom: 0,
+          }}
+        >
+          {expandedDesc ? (
+            <>
+              Master essential version control concepts, repository management, branching, merging,
+              and collaborative workflows using Git. You will practice hands-on exercises to track
+              history, resolve conflicts, and manage projects with confidence.{' '}
+              <button
+                onClick={() => setExpandedDesc(false)}
+                style={{
                   background: 'none',
                   border: 'none',
                   color: '#ffffff',
-                  fontSize: 13.5,
                   fontWeight: 700,
                   cursor: 'pointer',
                   padding: 0,
                 }}
               >
-                {expandedDesc ? 'Less' : 'More'}
+                Less
               </button>
-            </div>
-          </section>
-
-          {/* Start Button Bar */}
-          <div style={{ padding: '10px 6px 12px', backgroundColor: '#ffffff' }}>
-            <button
-              onClick={() => setShowSyllabus(true)}
-              style={{
-                width: '100%',
-                height: 42,
-                backgroundColor: '#61edc8',
-                color: '#000028',
-                border: 'none',
-                borderRadius: 4,
-                fontSize: 15,
-                fontWeight: 500,
-                cursor: 'pointer',
-              }}
-            >
-              Start
-            </button>
-          </div>
-
-          {/* Learning Progress Card */}
-          <div style={{ padding: '0 6px 14px', backgroundColor: '#ffffff' }}>
-            <div
-              style={{
-                border: '1.5px solid #a09eb4',
-                borderRadius: 6,
-                padding: '15px 15px 12px',
-                backgroundColor: '#ffffff',
-              }}
-            >
-              {/* Top Row: Learning Progress ? + Purple Pill Bar */}
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 10,
-                }}
-              >
-                <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, flexShrink: 0 }}>
-                  <span style={{ fontSize: 16, fontWeight: 700, color: '#000028' }}>
-                    Learning Progress
-                  </span>
-                  <button
-                    onClick={() => setShowProgressTip((p) => !p)}
-                    aria-label="Learning progress info"
-                    style={{
-                      background: 'none',
-                      border: 'none',
-                      padding: 0,
-                      display: 'inline-flex',
-                      cursor: 'pointer',
-                    }}
-                  >
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                      <circle cx="12" cy="12" r="9.5" stroke="#000028" strokeWidth="1.9" />
-                      <path
-                        d="M9.75 9.25a2.35 2.35 0 0 1 4.55.8c0 1.4-2.2 1.9-2.2 3.1"
-                        stroke="#000028"
-                        strokeWidth="1.8"
-                        strokeLinecap="round"
-                      />
-                      <circle cx="12.1" cy="16.5" r="1.1" fill="#000028" />
-                    </svg>
-                  </button>
-                </div>
-
-                {/* Purple Progress Bar */}
-                <div
-                  style={{
-                    flex: 1,
-                    height: 10,
-                    borderRadius: 999,
-                    backgroundColor: '#ece7f6',
-                    overflow: 'hidden',
-                  }}
-                >
-                  <div
-                    style={{
-                      width: '100%',
-                      height: '100%',
-                      borderRadius: 999,
-                      backgroundColor: '#a930bd',
-                    }}
-                  />
-                </div>
-              </div>
-
-              {showProgressTip && (
-                <div
-                  style={{
-                    marginTop: 8,
-                    padding: '8px 10px',
-                    backgroundColor: '#f3f1fb',
-                    borderRadius: 4,
-                    fontSize: 12,
-                    color: '#000028',
-                  }}
-                >
-                  All required modules and assessments for this course are 100% complete.
-                </div>
-              )}
-
-              {/* Status */}
-              <div style={{ marginTop: 14, fontSize: 14.5, color: '#000028' }}>
-                <strong style={{ fontWeight: 700 }}>Status:</strong> Completed
-              </div>
-
-              {/* Subtext */}
-              <div
-                style={{
-                  marginTop: 8,
-                  fontSize: 12.5,
-                  color: '#2c2e48',
-                  paddingBottom: 6,
-                  borderBottom: '1px solid #9fa4b5',
-                }}
-              >
-                Your progress was automatically captured from its source.
-              </div>
-
-              {/* Completion Certificate Row */}
-              <div
-                style={{
-                  marginTop: 10,
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 8,
-                }}
-              >
-                {/* Certificate SVG Icon */}
-                <svg width="26" height="22" viewBox="0 0 28 24" fill="none">
-                  <rect x="2" y="3" width="22" height="15" rx="1.8" stroke="#000028" strokeWidth="1.8" />
-                  <line x1="6" y1="8" x2="15" y2="8" stroke="#000028" strokeWidth="1.6" strokeLinecap="round" />
-                  <line x1="6" y1="12" x2="13" y2="12" stroke="#000028" strokeWidth="1.6" strokeLinecap="round" />
-                  <circle cx="19" cy="14.5" r="3.5" fill="#ffffff" stroke="#000028" strokeWidth="1.7" />
-                  <path d="M17.5 17.5L16.8 22L19 20.6L21.2 22L20.5 17.5" stroke="#000028" strokeWidth="1.5" strokeLinejoin="round" />
-                </svg>
-                <span style={{ fontSize: 15, fontWeight: 700, color: '#000028' }}>
-                  Completion Certificate
-                </span>
-              </div>
-
-              {/* Eye (View) & Cloud (Download) Action Buttons */}
-              <div
-                style={{
-                  marginTop: 18,
-                  display: 'flex',
-                  justifyContent: 'flex-end',
-                  alignItems: 'center',
-                  gap: 14,
-                  paddingRight: 2,
-                }}
-              >
-                <button
-                  className={`icon-action-btn ${ripplingBtn === 'view' ? 'rippling' : ''}`}
-                  onClick={() => triggerRipple('view', onViewCertificate)}
-                  aria-label="View Completion Certificate"
-                  title="View Certificate"
-                >
-                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
-                    <path
-                      d="M12 5C6.5 5 2 9.5 1 12c1 2.5 5.5 7 11 7s10-4.5 11-7c-1-2.5-5.5-7-11-7z"
-                      fill="#000028"
-                    />
-                    <circle cx="12" cy="12" r="3.6" fill="#ffffff" />
-                    <circle cx="12" cy="12" r="1.7" fill="#000028" />
-                  </svg>
-                </button>
-
-                <button
-                  className={`icon-action-btn ${ripplingBtn === 'download' ? 'rippling' : ''}`}
-                  onClick={() => triggerRipple('download', onDownloadCertificate)}
-                  aria-label="Download Completion Certificate"
-                  title="Download Certificate PDF"
-                >
-                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
-                    <path
-                      d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"
-                      fill="#000028"
-                    />
-                    <path
-                      d="M12 16.5l-3.6-3.6h2.2V9.5h2.8v3.4h2.2L12 16.5z"
-                      fill="#ffffff"
-                    />
-                  </svg>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Lower Section: Authors/Creators & At a glance */}
-        <section
-          style={{
-            backgroundColor: '#f3f3ee',
-            padding: '14px 12px 36px',
-            flex: 1,
-          }}
-        >
-          <h2 style={{ fontSize: 16, fontWeight: 700, color: '#000028', margin: 0 }}>
-            Authors/Creators
-          </h2>
-
-          <div
-            style={{
-              marginTop: 12,
-              display: 'flex',
-              alignItems: 'center',
-              gap: 12,
-            }}
-          >
-            <div
-              style={{
-                width: 36,
-                height: 36,
-                borderRadius: '50%',
-                backgroundColor: '#edf0da',
-                color: '#3c4057',
-                fontSize: 14,
-                fontWeight: 500,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-            >
-              A1
-            </div>
-            <span style={{ fontSize: 14.5, color: '#4c516d' }}>{certData.author}</span>
-          </div>
-
-          {/* Show Curators/Contacts Toggle */}
-          <div style={{ marginTop: 20, textAlign: 'center' }}>
-            <button
-              onClick={() => setShowCurators((s) => !s)}
-              style={{
-                background: 'none',
-                border: 'none',
-                color: '#585785',
-                fontSize: 14,
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 8,
-                cursor: 'pointer',
-                padding: '6px 10px',
-              }}
-            >
-              <span
-                style={{
-                  display: 'inline-block',
-                  transform: showCurators ? 'rotate(180deg)' : 'rotate(0deg)',
-                  transition: 'transform 0.2s ease',
-                  fontSize: 11,
-                }}
-              >
-                ▼
-              </span>
-              <span>Show Curators/Contacts</span>
-            </button>
-
-            {showCurators && (
-              <div
-                style={{
-                  marginTop: 10,
-                  padding: '10px 12px',
-                  backgroundColor: '#ffffff',
-                  border: '1px solid #dcdce6',
-                  borderRadius: 6,
-                  textAlign: 'left',
-                  fontSize: 13,
-                  color: '#2b2e4a',
-                }}
-              >
-                <div>
-                  <strong>Curator:</strong> Infosys Springboard Curriculum Team
-                </div>
-                <div style={{ marginTop: 4 }}>
-                  <strong>Support:</strong> support@infosys-springboard.app
-                </div>
-              </div>
-            )}
-          </div>
-
-          {/* At a glance */}
-          <h2 style={{ fontSize: 16, fontWeight: 700, color: '#000028', marginTop: 22 }}>
-            At a glance
-          </h2>
-
-          <div
-            style={{
-              marginTop: 14,
-              display: 'flex',
-              flexDirection: 'column',
-              gap: 14,
-              fontSize: 14.5,
-              color: '#000028',
-            }}
-          >
-            {/* Course */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="#000028">
-                <rect x="3" y="3" width="7" height="7" rx="1" />
-                <rect x="3" y="14" width="7" height="7" rx="1" />
-                <rect x="14" y="14" width="7" height="7" rx="1" />
-                <rect
-                  x="15.5"
-                  y="2.5"
-                  width="6"
-                  height="6"
-                  rx="1"
-                  transform="rotate(28 18.5 5.5)"
-                />
-              </svg>
-              <span>Course</span>
-            </div>
-
-            {/* Duration */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                <circle cx="12" cy="12" r="9" stroke="#000028" strokeWidth="2" />
-                <path d="M12 7v5l3.5 2" stroke="#000028" strokeWidth="2" strokeLinecap="round" />
-              </svg>
-              <span>{certData.duration}</span>
-            </div>
-
-            {/* Beginner Level */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="#000028">
-                <rect x="4" y="14" width="3.5" height="6" rx="0.8" />
-                <rect x="10.2" y="10" width="3.5" height="10" rx="0.8" />
-                <rect x="16.5" y="5" width="3.5" height="15" rx="0.8" fill="#c7cad8" />
-              </svg>
-              <span>Beginner Level</span>
-            </div>
-
-            {/* Free */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                <path
-                  d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"
-                  stroke="#000028"
-                  strokeWidth="1.9"
-                  strokeLinejoin="round"
-                />
-                <circle cx="7" cy="7" r="1.4" fill="#000028" />
-              </svg>
-              <span>Free</span>
-            </div>
-          </div>
-        </section>
-      </main>
-
-      {/* Course Syllabus Modal when clicking Start */}
-      {showSyllabus && (
-        <div
-          onClick={() => setShowSyllabus(false)}
-          style={{
-            position: 'fixed',
-            inset: 0,
-            backgroundColor: 'rgba(0, 0, 40, 0.55)',
-            zIndex: 70,
-            display: 'flex',
-            alignItems: 'flex-end',
-            justifyContent: 'center',
-          }}
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            style={{
-              width: '100%',
-              maxWidth: 480,
-              backgroundColor: '#ffffff',
-              borderTopLeftRadius: 14,
-              borderTopRightRadius: 14,
-              padding: '18px 16px 24px',
-              boxShadow: '0 -8px 30px rgba(0,0,0,0.28)',
-            }}
-          >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <h3 style={{ fontSize: 16.5, fontWeight: 700, color: '#000028' }}>
-                Course Modules (Completed)
-              </h3>
+            </>
+          ) : (
+            <>
+              This hands-on course guides you through essential version control workflows using Git
+              and collaborative repositories. Participants will solidify their u...{' '}
               <button
-                onClick={() => setShowSyllabus(false)}
+                onClick={() => setExpandedDesc(true)}
                 style={{
                   background: 'none',
                   border: 'none',
-                  color: '#585785',
-                  fontSize: 14,
-                  fontWeight: 600,
+                  color: '#ffffff',
+                  fontWeight: 700,
                   cursor: 'pointer',
+                  padding: 0,
                 }}
               >
-                Close
+                More
               </button>
-            </div>
-            <div style={{ marginTop: 12, display: 'flex', flexDirection: 'column', gap: 10 }}>
-              {modules.map((mod, idx) => (
-                <div
-                  key={idx}
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    padding: '10px 12px',
-                    borderRadius: 6,
-                    backgroundColor: '#f5f6fa',
-                    fontSize: 13.5,
-                  }}
-                >
-                  <div>
-                    <div style={{ fontWeight: 600, color: '#000028' }}>{mod.title}</div>
-                    <div style={{ fontSize: 12, color: '#5c627c', marginTop: 2 }}>{mod.duration}</div>
-                  </div>
-                  <span
-                    style={{
-                      backgroundColor: '#61edc8',
-                      color: '#000028',
-                      fontSize: 11,
-                      fontWeight: 700,
-                      padding: '3px 8px',
-                      borderRadius: 12,
-                    }}
-                  >
-                    Done
-                  </span>
-                </div>
-              ))}
-            </div>
+            </>
+          )}
+        </p>
+      </section>
+
+      {/* Start Button */}
+      <div style={{ padding: '14px 16px 6px' }}>
+        <button
+          onClick={() => setShowSyllabus((s) => !s)}
+          style={{
+            width: '100%',
+            height: 42,
+            backgroundColor: '#ffffff',
+            border: '1px solid #d1d5db',
+            borderRadius: 6,
+            color: '#1e293b',
+            fontSize: 15,
+            fontWeight: 600,
+            cursor: 'pointer',
+          }}
+        >
+          {showSyllabus ? 'Hide Modules' : 'Start'}
+        </button>
+      </div>
+
+      {/* Expandable Syllabus when Start is clicked */}
+      {showSyllabus && (
+        <div
+          style={{
+            margin: '8px 16px',
+            backgroundColor: '#ffffff',
+            borderRadius: 12,
+            border: '1px solid #e5e7eb',
+            padding: 16,
+          }}
+        >
+          <div style={{ fontSize: 15, fontWeight: 700, color: '#111827', marginBottom: 10 }}>
+            Course Modules ({modules.length})
           </div>
+          {modules.map((m, i) => (
+            <div
+              key={i}
+              style={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                padding: '8px 0',
+                borderBottom: i < modules.length - 1 ? '1px solid #f3f4f6' : 'none',
+                fontSize: 13.5,
+                color: '#1f2937',
+              }}
+            >
+              <span>{m.title}</span>
+              <span style={{ fontSize: 12, color: '#059669', fontWeight: 600 }}>✓ {m.duration}</span>
+            </div>
+          ))}
         </div>
       )}
+
+      {/* Learning Progress Card */}
+      <section
+        style={{
+          margin: '10px 16px',
+          backgroundColor: '#ffffff',
+          borderRadius: 12,
+          border: '1px solid #e5e7eb',
+          padding: '16px',
+          boxShadow: '0 1px 3px rgba(0, 0, 0, 0.04)',
+          position: 'relative',
+        }}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <h2 style={{ fontSize: 17, fontWeight: 700, color: '#111827', margin: 0 }}>
+            Learning Progress
+          </h2>
+          <button
+            onClick={() => setShowProgressTip((v) => !v)}
+            aria-label="Progress help"
+            style={{
+              width: 18,
+              height: 18,
+              borderRadius: '50%',
+              border: '1.5px solid #4b5563',
+              background: 'none',
+              color: '#4b5563',
+              fontSize: 11,
+              fontWeight: 700,
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              cursor: 'pointer',
+              padding: 0,
+            }}
+          >
+            ?
+          </button>
+        </div>
+
+        {showProgressTip && (
+          <div
+            style={{
+              marginTop: 8,
+              padding: '8px 10px',
+              backgroundColor: '#f3f4f6',
+              borderRadius: 6,
+              fontSize: 12.5,
+              color: '#374151',
+            }}
+          >
+            Completion is recorded automatically once all modules and assessments are finished.
+          </div>
+        )}
+
+        <div style={{ marginTop: 12, fontSize: 14, color: '#111827' }}>
+          Status: <span style={{ fontWeight: 500 }}>Completed</span>
+        </div>
+
+        <p style={{ marginTop: 8, marginBottom: 0, fontSize: 13.5, color: '#4b5563', lineHeight: 1.45 }}>
+          Your progress was automatically captured from its source.
+        </p>
+
+        <div style={{ borderTop: '1px solid #e5e7eb', margin: '14px 0' }} />
+
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" style={{ color: '#4b5563' }}>
+              <path
+                d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"
+                stroke="currentColor"
+                strokeWidth="1.7"
+              />
+              <path d="M14 2v6h6M8 13h8M8 17h5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+            </svg>
+            <span style={{ fontSize: 14, fontWeight: 500, color: '#1f2937' }}>
+              Completion Certificate
+            </span>
+          </div>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+            <button
+              onClick={onViewCertificate}
+              aria-label="View Certificate"
+              title="View Certificate"
+              style={{
+                background: 'none',
+                border: 'none',
+                padding: 4,
+                cursor: 'pointer',
+                color: '#1f2937',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinejoin="round"
+                />
+                <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="1.8" />
+              </svg>
+            </button>
+
+            <button
+              onClick={onDownloadCertificate}
+              aria-label="Download Certificate"
+              title="Download Certificate"
+              style={{
+                background: 'none',
+                border: 'none',
+                padding: 4,
+                cursor: 'pointer',
+                color: '#1f2937',
+                display: 'inline-flex',
+                alignItems: 'center',
+              }}
+            >
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M7 18a4.6 4.4 0 01-.9-8.7A5.5 5.5 0 0116.8 8 4 4 0 0118 15.9M12 12v7m0 0l-3-3m3 3l3-3"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Authors/Creators Card */}
+      <section
+        style={{
+          margin: '10px 16px',
+          backgroundColor: '#ffffff',
+          borderRadius: 12,
+          border: '1px solid #e5e7eb',
+          padding: '16px',
+          boxShadow: '0 1px 3px rgba(0, 0, 0, 0.04)',
+        }}
+      >
+        <h2 style={{ fontSize: 17, fontWeight: 700, color: '#111827', margin: 0 }}>
+          Authors/Creators
+        </h2>
+        <div style={{ marginTop: 14, display: 'flex', alignItems: 'center', gap: 12 }}>
+          <div
+            style={{
+              width: 38,
+              height: 38,
+              borderRadius: '50%',
+              backgroundColor: '#e5e7eb',
+              color: '#4b5563',
+              fontSize: 13.5,
+              fontWeight: 600,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              flexShrink: 0,
+            }}
+          >
+            IS
+          </div>
+          <span style={{ fontSize: 14.5, fontWeight: 500, color: '#1f2937' }}>
+            Infosys Springboard Support
+          </span>
+        </div>
+      </section>
+
+      {/* Floating Blue Digital Assistant Button */}
+      <button
+        onClick={onOpenAssistant}
+        aria-label="Open Digital Assistant"
+        style={{
+          position: 'fixed',
+          right: 16,
+          bottom: 72,
+          width: 48,
+          height: 48,
+          borderRadius: '50%',
+          backgroundColor: '#2563eb',
+          color: '#ffffff',
+          border: 'none',
+          boxShadow: '0 4px 14px rgba(37, 99, 235, 0.4)',
+          display: 'inline-flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          cursor: 'pointer',
+          zIndex: 24,
+        }}
+      >
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <rect x="5" y="8" width="14" height="10" rx="4" stroke="currentColor" strokeWidth="1.9" />
+          <path d="M12 4v4M9 13h.01M15 13h.01" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+        </svg>
+      </button>
+
+      {/* Bottom Navigation Bar */}
+      <nav
+        style={{
+          position: 'fixed',
+          bottom: 0,
+          left: '50%',
+          transform: 'translateX(-50%)',
+          width: '100%',
+          maxWidth: 480,
+          height: 58,
+          backgroundColor: '#ffffff',
+          borderTop: '1px solid #e5e7eb',
+          display: 'flex',
+          justifyContent: 'space-around',
+          alignItems: 'center',
+          zIndex: 25,
+        }}
+      >
+        {[
+          { id: 'home', label: 'Home' },
+          { id: 'channels', label: 'Channels' },
+          { id: 'quiz', label: 'Quiz Games' },
+          { id: 'blogs', label: 'Blogs' },
+          { id: 'more', label: 'More' },
+        ].map((tab) => {
+          const active = activeTab === tab.id;
+          return (
+            <button
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id)}
+              style={{
+                background: 'none',
+                border: 'none',
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                gap: 3,
+                cursor: 'pointer',
+                color: active ? '#007cc3' : '#4b5563',
+                fontSize: 11,
+                fontWeight: active ? 600 : 500,
+                padding: '4px 8px',
+              }}
+            >
+              {tab.id === 'home' && (
+                <svg width="20" height="20" viewBox="0 0 24 24" fill={active ? 'currentColor' : 'none'}>
+                  <path
+                    d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              )}
+              {tab.id === 'channels' && (
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <rect x="3" y="6" width="18" height="13" rx="2" stroke="currentColor" strokeWidth="1.8" />
+                  <path d="M10 10l5 2.5-5 2.5V10z" fill="currentColor" />
+                </svg>
+              )}
+              {tab.id === 'quiz' && (
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <rect x="3" y="7" width="18" height="10" rx="5" stroke="currentColor" strokeWidth="1.8" />
+                  <path d="M8 12h4M10 10v4M15.5 11.5h.01M17.5 13h.01" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                </svg>
+              )}
+              {tab.id === 'blogs' && (
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <rect x="4" y="4" width="16" height="16" rx="2" stroke="currentColor" strokeWidth="1.8" />
+                  <path d="M8 9h8M8 13h8M8 17h5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                </svg>
+              )}
+              {tab.id === 'more' && (
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <rect x="4" y="4" width="6" height="6" rx="1" stroke="currentColor" strokeWidth="1.8" />
+                  <rect x="14" y="4" width="6" height="6" rx="1" stroke="currentColor" strokeWidth="1.8" />
+                  <rect x="4" y="14" width="6" height="6" rx="1" stroke="currentColor" strokeWidth="1.8" />
+                  <rect x="14" y="14" width="6" height="6" rx="1" stroke="currentColor" strokeWidth="1.8" />
+                </svg>
+              )}
+              <span>{tab.label}</span>
+            </button>
+          );
+        })}
+      </nav>
     </div>
   );
 }

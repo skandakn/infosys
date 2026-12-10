@@ -1,307 +1,283 @@
 import React, { useState } from 'react';
 
-export function CertificateViewer({ certData, onBack, onDownload, onCustomize }) {
-  const [showMoreMenu, setShowMoreMenu] = useState(false);
-
-  const verifyUrl =
-    typeof window !== 'undefined'
-      ? `${window.location.origin}/verify/${encodeURIComponent(certData.id)}?name=${encodeURIComponent(
-          certData.recipient
-        )}&course=${encodeURIComponent(certData.course)}`
-      : `https://verify.infosys-springboard.local/${certData.id}`;
-
+export function CertificateViewer({ certData, onBack, onDownload, onCustomize, isModal = false }) {
+  const [zoom, setZoom] = useState(1);
   const pdfUrl = '/certificate.pdf';
 
-  return (
-    <div
-      style={{
-        minHeight: '100dvh',
-        backgroundColor: '#efeff2',
-        display: 'flex',
-        flexDirection: 'column',
-        position: 'relative',
-      }}
-    >
-      {/* Android PDF Viewer style Top Toolbar */}
-      <header
-        className="no-print"
+  if (isModal) {
+    return (
+      <div
+        onClick={onBack}
         style={{
-          height: 56,
-          backgroundColor: '#ffffff',
-          borderBottom: '1px solid #e1e3e8',
+          position: 'fixed',
+          inset: 0,
+          backgroundColor: 'rgba(0, 0, 0, 0.55)',
+          zIndex: 60,
           display: 'flex',
           alignItems: 'center',
-          justifyContent: 'space-between',
-          padding: '0 10px 0 6px',
-          position: 'sticky',
-          top: 0,
-          zIndex: 20,
+          justifyContent: 'center',
+          padding: '24px 12px',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
+        <div
+          onClick={(e) => e.stopPropagation()}
+          style={{
+            position: 'relative',
+            width: '100%',
+            maxWidth: 446,
+            backgroundColor: '#ffffff',
+            borderRadius: 10,
+            boxShadow: '0 20px 50px rgba(0, 0, 0, 0.35)',
+            overflow: 'visible',
+          }}
+        >
+          {/* Floating Close (X) Button */}
           <button
             onClick={onBack}
-            aria-label="Back to course"
+            aria-label="Close certificate preview"
             style={{
-              width: 40,
-              height: 40,
+              position: 'absolute',
+              top: -16,
+              right: -6,
+              width: 36,
+              height: 36,
               borderRadius: '50%',
-              border: 'none',
-              background: 'none',
+              backgroundColor: '#ffffff',
+              border: '1px solid #e5e7eb',
+              boxShadow: '0 4px 12px rgba(0, 0, 0, 0.22)',
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'center',
               cursor: 'pointer',
-              flexShrink: 0,
-            }}
-          >
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-              <path
-                d="M19 12H5M5 12L12 19M5 12L12 5"
-                stroke="#1f2328"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </button>
-          <span
-            style={{
-              fontSize: 16.5,
+              zIndex: 10,
+              color: '#1f2937',
+              fontSize: 18,
               fontWeight: 500,
-              color: '#1f2328',
-              whiteSpace: 'nowrap',
-              overflow: 'hidden',
-              textOverflow: 'ellipsis',
-              maxWidth: 210,
             }}
           >
-            DOC-20261209-WA0032.pdf
-          </span>
-        </div>
-
-        <div style={{ display: 'flex', alignItems: 'center', gap: 6, position: 'relative' }}>
-          {/* Inspect / Verify icon */}
-          <a
-            href={verifyUrl}
-            aria-label="Verify Certificate"
-            title="Verify Certificate"
-            style={{
-              width: 38,
-              height: 38,
-              borderRadius: '50%',
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: '#3c4043',
-              textDecoration: 'none',
-            }}
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-              <path
-                d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
-                stroke="#3c4043"
-                strokeWidth="1.9"
-              />
-              <circle cx="11.5" cy="14.5" r="3" stroke="#3c4043" strokeWidth="1.8" />
-              <path d="M14 17l2 2" stroke="#3c4043" strokeWidth="1.8" strokeLinecap="round" />
-            </svg>
-          </a>
-
-          {/* Download PDF icon */}
-          <button
-            onClick={onDownload}
-            aria-label="Download PDF"
-            title="Download PDF"
-            style={{
-              width: 38,
-              height: 38,
-              borderRadius: '50%',
-              border: 'none',
-              background: 'none',
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              cursor: 'pointer',
-            }}
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-              <path
-                d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16"
-                stroke="#3c4043"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
+            ✕
           </button>
 
-          {/* 3-dot Menu */}
-          <button
-            onClick={() => setShowMoreMenu((m) => !m)}
-            aria-label="More options"
+          {/* PDF Toolbar matching video */}
+          <div
             style={{
-              width: 38,
-              height: 38,
-              borderRadius: '50%',
-              border: 'none',
-              background: 'none',
-              display: 'inline-flex',
+              height: 46,
+              borderBottom: '1px solid #e5e7eb',
+              display: 'flex',
               alignItems: 'center',
-              justifyContent: 'center',
-              cursor: 'pointer',
+              justifyContent: 'space-between',
+              padding: '0 12px',
+              backgroundColor: '#ffffff',
+              borderTopLeftRadius: 10,
+              borderTopRightRadius: 10,
             }}
           >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="#3c4043">
-              <circle cx="12" cy="5" r="1.9" />
-              <circle cx="12" cy="12" r="1.9" />
-              <circle cx="12" cy="19" r="1.9" />
-            </svg>
-          </button>
-
-          {showMoreMenu && (
-            <div
-              style={{
-                position: 'absolute',
-                top: 42,
-                right: 4,
-                width: 190,
-                backgroundColor: '#ffffff',
-                borderRadius: 6,
-                boxShadow: '0 8px 24px rgba(0,0,0,0.18)',
-                border: '1px solid #e2e4ea',
-                zIndex: 30,
-                overflow: 'hidden',
-              }}
-            >
+            <div style={{ display: 'flex', alignItems: 'center', gap: 14, color: '#4b5563' }}>
               <a
                 href={pdfUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => setShowMoreMenu(false)}
-                style={{ ...menuItemStyle, display: 'block', textDecoration: 'none' }}
+                title="Open PDF in new tab"
+                style={{ color: '#4b5563', display: 'inline-flex', alignItems: 'center' }}
               >
-                Open PDF in New Tab
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" strokeWidth="1.8" />
+                  <path d="M9 4v16" stroke="currentColor" strokeWidth="1.8" />
+                </svg>
               </a>
               <button
-                onClick={() => {
-                  setShowMoreMenu(false);
-                  onDownload();
+                onClick={onDownload}
+                title="Download PDF"
+                aria-label="Download PDF"
+                style={{
+                  background: 'none',
+                  border: 'none',
+                  padding: 0,
+                  cursor: 'pointer',
+                  color: '#4b5563',
+                  display: 'inline-flex',
+                  alignItems: 'center',
                 }}
-                style={menuItemStyle}
               >
-                Download PDF
-              </button>
-              <button
-                onClick={() => {
-                  setShowMoreMenu(false);
-                  onCustomize();
-                }}
-                style={{ ...menuItemStyle, borderBottom: 'none' }}
-              >
-                Customize Details
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
               </button>
             </div>
-          )}
-        </div>
-      </header>
 
-      {/* Embedded Certificate PDF */}
-      <div
-        style={{
-          flex: 1,
-          display: 'flex',
-          flexDirection: 'column',
-          backgroundColor: '#525659',
-        }}
-      >
-        <iframe
-          src={`${pdfUrl}#view=FitH`}
-          title="Infosys Springboard Certificate PDF"
-          style={{
-            width: '100%',
-            flex: 1,
-            minHeight: 'calc(100dvh - 112px)',
-            border: 'none',
-            backgroundColor: '#525659',
-          }}
-        />
-        <div
-          className="no-print"
-          style={{
-            backgroundColor: '#ffffff',
-            borderTop: '1px solid #e1e3e8',
-            padding: '10px 14px',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: 10,
-          }}
-        >
-          <span style={{ fontSize: 12.5, color: '#585785' }}>
-            Infosys Springboard Certificate
-          </span>
-          <a
-            href={pdfUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+            <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13.5, color: '#374151' }}>
+              <span
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  width: 28,
+                  height: 24,
+                  border: '1px solid #d1d5db',
+                  borderRadius: 4,
+                  fontSize: 13,
+                  color: '#111827',
+                }}
+              >
+                1
+              </span>
+              <span style={{ color: '#6b7280' }}>of 1</span>
+            </div>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+              <button
+                onClick={() => setZoom((z) => Math.max(0.75, +(z - 0.15).toFixed(2)))}
+                aria-label="Zoom out"
+                style={{
+                  background: 'none',
+                  border: 'none',
+                  fontSize: 20,
+                  color: '#4b5563',
+                  cursor: 'pointer',
+                  padding: '0 4px',
+                  lineHeight: 1,
+                }}
+              >
+                −
+              </button>
+              <button
+                onClick={() => setZoom((z) => Math.min(1.6, +(z + 0.15).toFixed(2)))}
+                aria-label="Zoom in"
+                style={{
+                  background: 'none',
+                  border: 'none',
+                  fontSize: 18,
+                  color: '#4b5563',
+                  cursor: 'pointer',
+                  padding: '0 4px',
+                  lineHeight: 1,
+                }}
+              >
+                +
+              </button>
+            </div>
+          </div>
+
+          {/* PDF Canvas Area */}
+          <div
             style={{
-              fontSize: 13,
-              fontWeight: 600,
-              color: '#007cc3',
-              textDecoration: 'none',
+              backgroundColor: '#f3f4f6',
+              padding: '18px 10px',
+              overflow: 'auto',
+              maxHeight: '72dvh',
+              borderBottomLeftRadius: 10,
+              borderBottomRightRadius: 10,
             }}
           >
-            Open Full PDF
-          </a>
+            <div
+              style={{
+                width: `${Math.round(zoom * 100)}%`,
+                minWidth: '100%',
+                aspectRatio: '842 / 595',
+                backgroundColor: '#ffffff',
+                boxShadow: '0 2px 10px rgba(0, 0, 0, 0.12)',
+                overflow: 'hidden',
+              }}
+            >
+              <iframe
+                src={`${pdfUrl}#toolbar=0&navpanes=0&view=FitH`}
+                title="Infosys Springboard Certificate"
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  border: 'none',
+                  display: 'block',
+                }}
+              />
+            </div>
+
+            <div
+              style={{
+                marginTop: 10,
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                fontSize: 12.5,
+                color: '#4b5563',
+                padding: '0 4px',
+              }}
+            >
+              <span>{certData.course}</span>
+              <a
+                href={pdfUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ color: '#007cc3', fontWeight: 600, textDecoration: 'none' }}
+              >
+                Open Full PDF
+              </a>
+            </div>
+          </div>
         </div>
       </div>
+    );
+  }
 
-      {/* Lavender Floating Action Pill */}
-      <button
-        className="no-print"
-        onClick={onDownload}
-        aria-label="Save PDF"
-        title="Save Certificate PDF"
+  // Full-page fallback for direct /certificate route
+  return (
+    <div
+      style={{
+        minHeight: '100dvh',
+        backgroundColor: '#f3f4f6',
+        display: 'flex',
+        flexDirection: 'column',
+      }}
+    >
+      <header
         style={{
-          position: 'fixed',
-          right: 18,
-          bottom: 64,
-          width: 54,
           height: 54,
-          borderRadius: 16,
-          backgroundColor: '#e4d7f5',
-          border: 'none',
-          boxShadow: '0 4px 14px rgba(0, 0, 0, 0.22)',
-          display: 'inline-flex',
+          backgroundColor: '#ffffff',
+          borderBottom: '1px solid #e5e7eb',
+          display: 'flex',
           alignItems: 'center',
-          justifyContent: 'center',
-          cursor: 'pointer',
-          zIndex: 30,
+          justifyContent: 'space-between',
+          padding: '0 12px',
         }}
       >
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-          <path
-            d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14"
-            stroke="#1f1a2c"
-            strokeWidth="2.1"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      </button>
+        <button
+          onClick={onBack}
+          style={{
+            background: 'none',
+            border: 'none',
+            color: '#111827',
+            fontSize: 15,
+            fontWeight: 600,
+            cursor: 'pointer',
+          }}
+        >
+          ← Back
+        </button>
+        <span style={{ fontSize: 14, fontWeight: 500, color: '#374151' }}>Completion Certificate</span>
+        <button
+          onClick={onDownload}
+          style={{
+            background: 'none',
+            border: 'none',
+            color: '#007cc3',
+            fontSize: 14,
+            fontWeight: 600,
+            cursor: 'pointer',
+          }}
+        >
+          Download
+        </button>
+      </header>
+      <iframe
+        src={`${pdfUrl}#view=FitH`}
+        title="Infosys Springboard Certificate"
+        style={{ flex: 1, width: '100%', minHeight: 'calc(100dvh - 54px)', border: 'none' }}
+      />
     </div>
   );
 }
-
-const menuItemStyle = {
-  width: '100%',
-  padding: '11px 14px',
-  textAlign: 'left',
-  background: '#ffffff',
-  border: 'none',
-  borderBottom: '1px solid #eef0f4',
-  fontSize: 13.5,
-  color: '#1f2328',
-  cursor: 'pointer',
-};
