@@ -2,7 +2,7 @@ import React from 'react';
 import { BrandMark } from './BrandMark';
 
 /**
- * Gmail-style Email landing view (/email) rebranded to Branding.
+ * Gmail-style Email landing view (/email) for Infosys Springboard.
  * Tapping "here" launches the exact right-to-left slide-in website workflow.
  */
 export function EmailView({ certData, onClickHere }) {
@@ -96,11 +96,11 @@ export function EmailView({ certData, onClickHere }) {
               justifyContent: 'center',
             }}
           >
-            B
+            I
           </div>
           <div>
             <div style={{ fontSize: 14.5, fontWeight: 600, color: '#1f1f1f' }}>
-              noreplybranding... <span style={{ fontWeight: 400, fontSize: 12, color: '#5f6368' }}>3 Dec</span>
+              noreply@infosys... <span style={{ fontWeight: 400, fontSize: 12, color: '#5f6368' }}>3 Dec</span>
             </div>
             <div style={{ fontSize: 12.5, color: '#5f6368' }}>to me ⌄</div>
           </div>
@@ -143,7 +143,7 @@ export function EmailView({ certData, onClickHere }) {
             }}
           >
             <span style={{ display: 'inline-block', width: 2, height: 15, backgroundColor: '#1976d2' }} />
-            <span>BRANDING LEARNING</span>
+            <span>INFOSYS SPRINGBOARD</span>
           </div>
         </div>
 
@@ -178,7 +178,7 @@ export function EmailView({ certData, onClickHere }) {
           <p style={{ marginTop: 22 }}>
             Thanks,
             <br />
-            Your Branding Team
+            Your Infosys Springboard Team
           </p>
 
           <p style={{ marginTop: 20 }}>

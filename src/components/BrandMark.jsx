@@ -6,14 +6,14 @@ export function BrandMark({ variant = 'nav' }) {
       <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
         <span
           style={{
-            fontSize: 28,
+            fontSize: 22,
             fontWeight: 700,
-            letterSpacing: '-0.6px',
+            letterSpacing: '-0.5px',
             color: '#0b76c8',
             lineHeight: 1,
           }}
         >
-          Brand<span style={{ color: '#e15d2f' }}>ing</span>
+          Infosys <span style={{ color: '#e15d2f' }}>Springboard</span>
         </span>
       </div>
     );
@@ -23,14 +23,14 @@ export function BrandMark({ variant = 'nav' }) {
     return (
       <span
         style={{
-          fontSize: 27,
+          fontSize: 24,
           fontWeight: 700,
-          letterSpacing: '-0.6px',
+          letterSpacing: '-0.5px',
           color: '#007cc3',
           lineHeight: 1,
         }}
       >
-        Branding
+        Infosys Springboard
       </span>
     );
   }
@@ -41,23 +41,23 @@ export function BrandMark({ variant = 'nav' }) {
         <span
           style={{
             fontSize: 23,
-            fontWeight: 500,
-            letterSpacing: '-0.5px',
+            fontWeight: 600,
+            letterSpacing: '-0.4px',
             color: '#ffffff',
           }}
         >
-          Branding
+          Infosys
         </span>
         <span
           style={{
-            fontSize: 10.5,
+            fontSize: 13.5,
             fontWeight: 400,
-            letterSpacing: '0.4px',
-            color: '#b7c2df',
+            letterSpacing: '0.1px',
+            color: '#ffffff',
             marginTop: 2,
           }}
         >
-          Learning Hub
+          Springboard
         </span>
       </div>
     );
@@ -65,27 +65,27 @@ export function BrandMark({ variant = 'nav' }) {
 
   // Default compact header wordmark matching exact navbar slot
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 0.95 }}>
+    <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 0.96 }}>
       <span
         style={{
           fontSize: 17.5,
-          fontWeight: 500,
-          letterSpacing: '-0.4px',
+          fontWeight: 600,
+          letterSpacing: '-0.35px',
           color: '#ffffff',
         }}
       >
-        Branding
+        Infosys
       </span>
       <span
         style={{
-          fontSize: 8.5,
+          fontSize: 10.5,
           fontWeight: 400,
-          letterSpacing: '0.35px',
-          color: '#b4bedb',
+          letterSpacing: '0.1px',
+          color: '#ffffff',
           marginTop: 1,
         }}
       >
-        Learning
+        Springboard
       </span>
     </div>
   );

@@ -14,7 +14,7 @@ const DEFAULT_CERT = {
   course: 'Hands-On Version Control with Git',
   completedOn: 'December 2, 2026',
   issuedOn: 'Thursday, December 3, 2026',
-  brand: 'Branding',
+  brand: 'Infosys Springboard',
   signatory: 'R. Deshmukh',
   signatoryTitle1: 'Senior Vice President and Head',
   signatoryTitle2: 'Education, Training and Assessment',
@@ -27,6 +27,13 @@ function sanitizeText(val, fallback, maxLen = 120) {
 }
 
 app.get('/api/certificate.pdf', async (req, res) => {
+  const staticPdfPath = path.join(__dirname, 'public', 'certificate.pdf');
+  if (fs.existsSync(staticPdfPath)) {
+    if (req.query.download === '1') {
+      res.setHeader('Content-Disposition', 'attachment; filename="DOC-20261209-WA0032.pdf"');
+    }
+    return res.sendFile(staticPdfPath);
+  }
   try {
     const cert = {
       id: sanitizeText(req.query.id, DEFAULT_CERT.id, 64),

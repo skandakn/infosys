@@ -69,7 +69,7 @@ export function CoursePage({
             lineHeight: 1.32,
           }}
         >
-          Branding never charges any fee for its programs, courses, initiatives, internships. Beware
+          Infosys Springboard never charges any fee for its programs, courses, initiatives, internships. Beware
           of fraudulent claims.
         </div>
       </div>
@@ -209,7 +209,7 @@ export function CoursePage({
               autoFocus
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search Branding courses, skills, certificates..."
+              placeholder="Search Infosys Springboard courses, skills, certificates..."
               style={{
                 width: '100%',
                 padding: '9px 12px',
@@ -289,7 +289,7 @@ export function CoursePage({
               },
               { title: 'Course progress synced (100%)', sub: 'Status updated to Completed' },
               { title: 'New Git & DevOps pathway unlocked', sub: 'Explore recommended courses' },
-              { title: 'Welcome to Branding Learning Hub', sub: 'Digital Assistant is ready to help' },
+              { title: 'Welcome to Infosys Springboard', sub: 'Digital Assistant is ready to help' },
             ].map((item, idx) => (
               <div
                 key={idx}
@@ -786,10 +786,10 @@ export function CoursePage({
                 }}
               >
                 <div>
-                  <strong>Curator:</strong> Branding Curriculum Team
+                  <strong>Curator:</strong> Infosys Springboard Curriculum Team
                 </div>
                 <div style={{ marginTop: 4 }}>
-                  <strong>Support:</strong> support@branding-learning.app
+                  <strong>Support:</strong> support@infosys-springboard.app
                 </div>
               </div>
             )}

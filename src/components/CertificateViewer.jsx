@@ -1,9 +1,6 @@
-import React, { useEffect, useState } from 'react';
-import QRCode from 'qrcode';
-import { BrandMark } from './BrandMark';
+import React, { useState } from 'react';
 
 export function CertificateViewer({ certData, onBack, onDownload, onCustomize }) {
-  const [qrDataUrl, setQrDataUrl] = useState('');
   const [showMoreMenu, setShowMoreMenu] = useState(false);
 
   const verifyUrl =
@@ -11,29 +8,9 @@ export function CertificateViewer({ certData, onBack, onDownload, onCustomize })
       ? `${window.location.origin}/verify/${encodeURIComponent(certData.id)}?name=${encodeURIComponent(
           certData.recipient
         )}&course=${encodeURIComponent(certData.course)}`
-      : `https://verify.branding.local/${certData.id}`;
+      : `https://verify.infosys-springboard.local/${certData.id}`;
 
-  const verifyDisplayUrl =
-    typeof window !== 'undefined' ? `${window.location.origin}/verify` : 'https://verify.branding.local';
-
-  useEffect(() => {
-    let cancelled = false;
-    QRCode.toDataURL(verifyUrl, {
-      errorCorrectionLevel: 'H',
-      margin: 1,
-      width: 320,
-      color: { dark: '#000000', light: '#ffffff' },
-    })
-      .then((url) => {
-        if (!cancelled) setQrDataUrl(url);
-      })
-      .catch(() => {});
-    return () => {
-      cancelled = true;
-    };
-  }, [verifyUrl]);
-
-  const ticks = Array.from({ length: 14 });
+  const pdfUrl = '/certificate.pdf';
 
   return (
     <div
@@ -96,10 +73,10 @@ export function CertificateViewer({ certData, onBack, onDownload, onCustomize })
               whiteSpace: 'nowrap',
               overflow: 'hidden',
               textOverflow: 'ellipsis',
-              maxWidth: 200,
+              maxWidth: 210,
             }}
           >
-            {certData.id}
+            DOC-20261209-WA0032.pdf
           </span>
         </div>
 
@@ -108,7 +85,7 @@ export function CertificateViewer({ certData, onBack, onDownload, onCustomize })
           <a
             href={verifyUrl}
             aria-label="Verify Certificate"
-            title="Verify QR Link"
+            title="Verify Certificate"
             style={{
               width: 38,
               height: 38,
@@ -197,6 +174,15 @@ export function CertificateViewer({ certData, onBack, onDownload, onCustomize })
                 overflow: 'hidden',
               }}
             >
+              <a
+                href={pdfUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setShowMoreMenu(false)}
+                style={{ ...menuItemStyle, display: 'block', textDecoration: 'none' }}
+              >
+                Open PDF in New Tab
+              </a>
               <button
                 onClick={() => {
                   setShowMoreMenu(false);
@@ -205,15 +191,6 @@ export function CertificateViewer({ certData, onBack, onDownload, onCustomize })
                 style={menuItemStyle}
               >
                 Download PDF
-              </button>
-              <button
-                onClick={() => {
-                  setShowMoreMenu(false);
-                  window.print();
-                }}
-                style={menuItemStyle}
-              >
-                Print Certificate
               </button>
               <button
                 onClick={() => {
@@ -229,272 +206,58 @@ export function CertificateViewer({ certData, onBack, onDownload, onCustomize })
         </div>
       </header>
 
-      {/* PDF Page Canvas */}
+      {/* Embedded Certificate PDF */}
       <div
         style={{
           flex: 1,
-          padding: '10px 0 90px',
           display: 'flex',
           flexDirection: 'column',
-          alignItems: 'center',
+          backgroundColor: '#525659',
         }}
       >
-        <div
+        <iframe
+          src={`${pdfUrl}#view=FitH`}
+          title="Infosys Springboard Certificate PDF"
           style={{
             width: '100%',
+            flex: 1,
+            minHeight: 'calc(100dvh - 112px)',
+            border: 'none',
+            backgroundColor: '#525659',
+          }}
+        />
+        <div
+          className="no-print"
+          style={{
             backgroundColor: '#ffffff',
-            boxShadow: '0 2px 8px rgba(0,0,0,0.12)',
-            aspectRatio: '842 / 595',
-            position: 'relative',
-            padding: '4.5% 0 3.5%',
+            borderTop: '1px solid #e1e3e8',
+            padding: '10px 14px',
             display: 'flex',
-            flexDirection: 'column',
+            alignItems: 'center',
             justifyContent: 'space-between',
-            overflow: 'hidden',
+            gap: 10,
           }}
         >
-          {/* Top Brand Logo */}
-          <div style={{ textAlign: 'center', lineHeight: 1.05 }}>
-            <BrandMark variant="cert" />
-            <div
-              style={{
-                fontSize: 'clamp(7.5px, 2vw, 10px)',
-                color: '#007cc3',
-                marginTop: 2,
-                fontWeight: 500,
-              }}
-            >
-              Learn · Build · Grow
-            </div>
-          </div>
-
-          {/* COURSE COMPLETION CERTIFICATE Header with Vertical Ticks */}
-          <div
+          <span style={{ fontSize: 12.5, color: '#585785' }}>
+            Infosys Springboard Certificate
+          </span>
+          <a
+            href={pdfUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: '2.5%',
-              marginTop: '1%',
+              fontSize: 13,
+              fontWeight: 600,
+              color: '#007cc3',
+              textDecoration: 'none',
             }}
           >
-            <div style={{ display: 'flex', gap: 'clamp(3px, 1vw, 6px)', paddingLeft: 2 }}>
-              {ticks.map((_, i) => (
-                <span
-                  key={i}
-                  style={{
-                    width: 'clamp(1px, 0.35vw, 2px)',
-                    height: 'clamp(10px, 2.8vw, 16px)',
-                    backgroundColor: '#b4d7ec',
-                    display: 'inline-block',
-                  }}
-                />
-              ))}
-            </div>
-
-            <div
-              style={{
-                color: '#007cc3',
-                fontSize: 'clamp(10.5px, 3vw, 17px)',
-                fontWeight: 400,
-                letterSpacing: '0.35px',
-                whiteSpace: 'nowrap',
-                textAlign: 'center',
-              }}
-            >
-              COURSE COMPLETION CERTIFICATE
-            </div>
-
-            <div style={{ display: 'flex', gap: 'clamp(3px, 1vw, 6px)', paddingRight: 2 }}>
-              {ticks.map((_, i) => (
-                <span
-                  key={i}
-                  style={{
-                    width: 'clamp(1px, 0.35vw, 2px)',
-                    height: 'clamp(10px, 2.8vw, 16px)',
-                    backgroundColor: '#b4d7ec',
-                    display: 'inline-block',
-                  }}
-                />
-              ))}
-            </div>
-          </div>
-
-          {/* Main Award Content + Side Columns */}
-          <div
-            style={{
-              position: 'relative',
-              flex: 1,
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-              padding: '0 4%',
-            }}
-          >
-            {/* Center Certificate Text */}
-            <div style={{ textAlign: 'center', zIndex: 2, maxWidth: '64%' }}>
-              <div style={{ fontSize: 'clamp(7.5px, 2vw, 10.5px)', color: '#1f2328' }}>
-                The certificate is awarded to
-              </div>
-              <div
-                style={{
-                  fontSize: 'clamp(13px, 3.8vw, 20px)',
-                  fontWeight: 700,
-                  color: '#007cc3',
-                  margin: '3% 0',
-                }}
-              >
-                {certData.recipient}
-              </div>
-              <div style={{ fontSize: 'clamp(7.5px, 2vw, 10.5px)', color: '#1f2328' }}>
-                for successfully completing the course
-              </div>
-              <div
-                style={{
-                  fontSize: 'clamp(8px, 2.2vw, 11.5px)',
-                  fontWeight: 700,
-                  color: '#0d1117',
-                  margin: '2% 0',
-                }}
-              >
-                {certData.course}
-              </div>
-              <div style={{ fontSize: 'clamp(7.5px, 2vw, 10.5px)', color: '#1f2328' }}>
-                on {certData.completedOn}
-              </div>
-
-              {/* Center Branding Lockup */}
-              <div style={{ marginTop: '7%', display: 'inline-flex', flexDirection: 'column', alignItems: 'center' }}>
-                <span
-                  style={{
-                    fontSize: 'clamp(12px, 3.4vw, 18px)',
-                    fontWeight: 700,
-                    color: '#007cc3',
-                    letterSpacing: '-0.4px',
-                  }}
-                >
-                  Branding
-                </span>
-                <span
-                  style={{
-                    width: 48,
-                    height: 2,
-                    backgroundColor: '#d6613e',
-                    marginTop: 2,
-                  }}
-                />
-              </div>
-
-              {/* Congratulations */}
-              <div
-                style={{
-                  marginTop: '4%',
-                  fontSize: 'clamp(8.5px, 2.4vw, 12.5px)',
-                  fontStyle: 'italic',
-                  color: '#d26242',
-                }}
-              >
-                Congratulations! You make us proud!
-              </div>
-            </div>
-
-            {/* Bottom-Left QR Code */}
-            <div
-              style={{
-                position: 'absolute',
-                left: '3.6%',
-                bottom: 0,
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'flex-start',
-              }}
-            >
-              {qrDataUrl ? (
-                <img
-                  src={qrDataUrl}
-                  alt="Certificate Verification QR Code"
-                  style={{
-                    width: 'clamp(56px, 18vw, 96px)',
-                    height: 'clamp(56px, 18vw, 96px)',
-                    display: 'block',
-                  }}
-                />
-              ) : (
-                <div
-                  style={{
-                    width: 'clamp(56px, 18vw, 96px)',
-                    height: 'clamp(56px, 18vw, 96px)',
-                    backgroundColor: '#f0f0f0',
-                  }}
-                />
-              )}
-              <div
-                style={{
-                  marginTop: 4,
-                  fontSize: 'clamp(5px, 1.35vw, 7.5px)',
-                  lineHeight: 1.3,
-                  color: '#1f2328',
-                }}
-              >
-                <div>Issued on: {certData.issuedOn}</div>
-                <div>
-                  To verify, scan the QR code at{' '}
-                  <a
-                    href={verifyUrl}
-                    style={{ color: '#0958d9', textDecoration: 'underline' }}
-                  >
-                    {verifyDisplayUrl}
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            {/* Bottom-Right Signatory */}
-            <div
-              style={{
-                position: 'absolute',
-                right: '4%',
-                bottom: 0,
-                textAlign: 'center',
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-              }}
-            >
-              <svg
-                width="68"
-                height="24"
-                viewBox="0 0 100 34"
-                fill="none"
-                style={{ width: 'clamp(44px, 13vw, 70px)', height: 'auto', marginBottom: 2 }}
-              >
-                <path
-                  d="M10 26 C18 8, 28 30, 38 14 C44 24, 52 16, 62 24 C70 18, 78 10, 88 22"
-                  stroke="#23417a"
-                  strokeWidth="2.1"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-              <div
-                style={{
-                  fontSize: 'clamp(5px, 1.35vw, 7.6px)',
-                  lineHeight: 1.25,
-                  color: '#1f2328',
-                }}
-              >
-                <div>R. Deshmukh</div>
-                <div>Senior Vice President and Head</div>
-                <div>Education, Training and Assessment</div>
-                <div>Branding</div>
-              </div>
-            </div>
-          </div>
+            Open Full PDF
+          </a>
         </div>
       </div>
 
-      {/* Lavender Floating Action Pill matching frame_078 bottom-right */}
+      {/* Lavender Floating Action Pill */}
       <button
         className="no-print"
         onClick={onDownload}
@@ -503,7 +266,7 @@ export function CertificateViewer({ certData, onBack, onDownload, onCustomize })
         style={{
           position: 'fixed',
           right: 18,
-          bottom: 24,
+          bottom: 64,
           width: 54,
           height: 54,
           borderRadius: 16,

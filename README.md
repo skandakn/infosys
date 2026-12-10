@@ -1,6 +1,6 @@
-# Branding Course & Certificate Mobile Web App
+# Infosys Springboard Course & Certificate Mobile Web App
 
-Interactive mobile-first web experience replicating the email-to-course-to-certificate flow, rebranded to **Branding**.
+Interactive mobile-first web experience replicating the email-to-course-to-certificate flow for **Infosys Springboard**.
 
 ## Quick Start (Local + Mobile on Same Wi-Fi)
 

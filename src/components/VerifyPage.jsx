@@ -58,7 +58,7 @@ export function VerifyPage({ certData, onOpenCourse, onViewCertificate }) {
               <div style={{ fontSize: 16, fontWeight: 700, color: '#000028' }}>
                 Verified Completion Certificate
               </div>
-              <div style={{ fontSize: 12, color: '#585785' }}>Issued by Branding</div>
+              <div style={{ fontSize: 12, color: '#585785' }}>Issued by Infosys Springboard</div>
             </div>
           </div>
 

@@ -20,7 +20,7 @@ const DEFAULT_CERT_DATA = {
 
 function loadInitialCertData() {
   try {
-    const saved = localStorage.getItem('branding_cert_data');
+    const saved = localStorage.getItem('infosys_springboard_cert_data') || localStorage.getItem('branding_cert_data');
     const parsed = saved ? JSON.parse(saved) : {};
     const params = new URLSearchParams(window.location.search);
     return {
@@ -92,11 +92,11 @@ export default function App() {
     if (route === '/email') {
       document.title = `Your Certificate "${certData.course}" is ready for download`;
     } else if (route === '/certificate') {
-      document.title = `${certData.id}.pdf`;
+      document.title = 'DOC-20261209-WA0032.pdf | Infosys Springboard';
     } else if (route.startsWith('/verify')) {
-      document.title = 'Verify Certificate | Branding';
+      document.title = 'Verify Certificate | Infosys Springboard';
     } else {
-      document.title = `${certData.course} | Branding`;
+      document.title = `${certData.course} | Infosys Springboard`;
     }
   }, [route, certData]);
 
@@ -117,20 +117,11 @@ export default function App() {
   };
 
   const handleDownloadCertificate = () => {
-    const qs = new URLSearchParams({
-      download: '1',
-      id: certData.id,
-      name: certData.recipient,
-      course: certData.course,
-      completedOn: certData.completedOn,
-      issuedOn: certData.issuedOn,
-    }).toString();
-
-    const pdfUrl = `/api/certificate.pdf?${qs}`;
+    const pdfUrl = '/certificate.pdf';
 
     const a = document.createElement('a');
     a.href = pdfUrl;
-    a.download = `${certData.id}.pdf`;
+    a.download = 'DOC-20261209-WA0032.pdf';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -192,7 +183,7 @@ export default function App() {
               <div style={{ fontSize: 12.5, color: '#444746', marginTop: 1 }}>
                 {downloadBanner === 'downloading'
                   ? 'See notification for download status'
-                  : `${certData.id.slice(0, 12)}...pdf · Branding`}
+                  : 'DOC-20261209-WA0032.pdf · Infosys Springboard'}
               </div>
             </div>
           </div>
@@ -288,7 +279,7 @@ export default function App() {
           onSave={(updated) => {
             setCertData(updated);
             try {
-              localStorage.setItem('branding_cert_data', JSON.stringify(updated));
+              localStorage.setItem('infosys_springboard_cert_data', JSON.stringify(updated));
             } catch {}
             navigate('/');
           }}
